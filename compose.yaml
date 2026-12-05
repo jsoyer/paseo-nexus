@@ -1,0 +1,20 @@
+services:
+  paseo-nexus:
+    build: .
+    image: ghcr.io/jsoyer/paseo-nexus:latest
+    container_name: paseo-nexus
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      NEXUS_CONFIG: /config/config.json
+    volumes:
+      - ./config.json:/config/config.json:ro
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

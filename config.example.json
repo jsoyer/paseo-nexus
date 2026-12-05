@@ -1,0 +1,8 @@
+[
+  {
+    "id": "worker1",
+    "url": "https://worker1.example.com/mcp/agents",
+    "tokenEnv": "PASEO_WORKER1_TOKEN",
+    "tools": ["list_agents", "get_agent_status", "get_agent_activity", "list_workspaces", "list_providers", "list_models", "list_profiles"]
+  }
+]
